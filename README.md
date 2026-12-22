@@ -182,3 +182,33 @@ python -m unittest discover -s tests -v
 ## License
 
 MIT License. Copyright (c) 2026 Himanshu Tripathi. See [LICENSE](LICENSE).
+
+
+## GitHub Actions PR comment
+
+`scripts/post_pr_comment.py` posts a markdown report as one sticky PR comment (updated in place on later runs, matched by a hidden marker). It uses only the standard library, and a missing or read-only token - the usual case for fork PRs - warns instead of failing CI.
+
+```yaml
+name: prgate
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build report
+        run: python rubber-stamp/scripts/prgate.py --range "origin/${{ github.base_ref }}..HEAD" --format markdown --output report.md
+      - name: Post sticky comment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/post_pr_comment.py --report report.md
+```
