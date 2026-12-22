@@ -1,0 +1,19 @@
+{
+  "name": "rubber-stamp",
+  "description": "Slices noisy PR diffs down to behavioral hunks, flags AI slop and weakened guards, and gates merges behind a 3-question SHA-256 comprehension receipt.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/rubber-stamp",
+  "repository": "https://github.com/himanshu5trpth/rubber-stamp",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "pull-request",
+    "git-diff",
+    "static-analysis",
+    "anti-slop",
+    "prgate"
+  ]
+}

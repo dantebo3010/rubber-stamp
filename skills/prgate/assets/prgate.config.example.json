@@ -1,0 +1,8 @@
+{
+  "max_unrelated_churn_ratio": 0.40,
+  "untested_risk_threshold": 35,
+  "min_drift_lines": 4,
+  "narrator_overlap_threshold": 0.60,
+  "quiz_questions": 3,
+  "quiz_pass_score": 3
+}

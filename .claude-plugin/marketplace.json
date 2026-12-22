@@ -1,0 +1,29 @@
+{
+  "name": "rubber-stamp-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Stop rubber-stamping bloated PR diffs. Deterministic diff slicing, slop forensics, and comprehension receipts.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "rubber-stamp",
+      "source": "./",
+      "description": "Slices noisy PR diffs down to behavioral hunks, flags weakened guards and agent slop, and emits SHA-256 comprehension receipts.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Himanshu Tripathi"
+      },
+      "category": "code-review",
+      "tags": [
+        "code-review",
+        "pull-request",
+        "git-diff",
+        "static-analysis",
+        "anti-slop"
+      ]
+    }
+  ]
+}

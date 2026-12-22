@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubber-stamp-prgate"
+version = "0.1.0"
+description = "Stop rubber-stamping bloated PR diffs: deterministic diff slicing, slop forensics, and SHA-256 comprehension receipts."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Himanshu Tripathi" }]
+keywords = ["code-review", "pull-request", "git-diff", "static-analysis", "anti-slop", "prgate"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+prgate = "prgate:main"
+
+[project.urls]
+Homepage = "https://github.com/himanshu5trpth/rubber-stamp"
+Repository = "https://github.com/himanshu5trpth/rubber-stamp"
+Issues = "https://github.com/himanshu5trpth/rubber-stamp/issues"
+
+[tool.setuptools]
+package-dir = { "" = "rubber-stamp/scripts" }
+py-modules = ["prgate"]
+packages = ["engine"]

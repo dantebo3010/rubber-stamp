@@ -1,0 +1,153 @@
+$ prgate --diff examples/drive-by-auth-pr/sloppy_agent.patch --issue-text examples/drive-by-auth-pr/issue.txt --generate-quiz quiz.json --html dossier.html --fail-on high_risk
+=== Rubber Stamp (prgate v0.1.0) ===
+Source:  examples/drive-by-auth-pr/sloppy_agent.patch
+Verdict: BLOCKED  |  Highest severity: HIGH_RISK
+Note:    That 'LGTM' button is filing for emotional distress. Read the red hunks first.
+
+Churn:   61 raw (+52/-9)  ->  38 behavioral core (62% signal, 23 non-core lines)
+Load:    68/100 cognitive load score
+Hunks:   BEHAVIORAL_CORE=4, DOCS_COMMENTS=1, COSMETIC_NOISE=1
+Issue:   access, after, allow, auth, behind, both, cases, causing, checking, clock, covering, edge
+
+Collapsed Non-Core Hunks (2):
+  [collapsed] src/utils/helpers.py (COSMETIC_NOISE, +2/-2)
+  [collapsed] docs/release-notes.md (DOCS_COMMENTS, +2/-0)
+
+Behavioral Core Hunks (4):
+  [risk 100] src/auth/tokens.py:21 (+10/-5 core) -- security-sensitive module path; touches auth or secret flow; modifies expiry or signature check
+  [risk  53] src/api/cors.py:8 (+1/-1 core) -- contains permissive security flag
+  [risk  43] src/utils/csv_export.py:1 (+11/-0 core) -- behavioral code delta
+  [risk  43] src/utils/formatting.py:2 (+9/-1 core) -- behavioral code delta
+
+Forensics Flags (17):
+  [HIGH_RISK] SLOP-004 src/api/cors.py:8 -- CORS wildcard allow_origins=['*']
+      Added line introduces weakened security configuration: CORS wildcard allow_origins=['*'].
+      Evidence: allow_origins=["*"],
+      Fix:      Restrict allow_origins to explicit trusted origins.
+  [HIGH_RISK] SLOP-004 src/auth/tokens.py:21 -- Guard or auth check removed
+      Removed validation, expiry, or error-raising guard with no matching replacement in this hunk.
+      Evidence: - if payload.get("exp", 0) < now:
+      Fix:      Restore the guard or explicitly verify and test why removing it is safe.
+  [HIGH_RISK] SLOP-004 src/auth/tokens.py:22 -- Guard or auth check removed
+      Removed validation, expiry, or error-raising guard with no matching replacement in this hunk.
+      Evidence: - raise PermissionError("Token expired")
+      Fix:      Restore the guard or explicitly verify and test why removing it is safe.
+  [HIGH_RISK] SLOP-004 src/auth/tokens.py:23 -- Guard or auth check removed
+      Removed validation, expiry, or error-raising guard with no matching replacement in this hunk.
+      Evidence: - if not payload.get("sub"):
+      Fix:      Restore the guard or explicitly verify and test why removing it is safe.
+  [HIGH_RISK] SLOP-004 src/auth/tokens.py:24 -- Guard or auth check removed
+      Removed validation, expiry, or error-raising guard with no matching replacement in this hunk.
+      Evidence: - raise PermissionError("Missing subject claim")
+      Fix:      Restore the guard or explicitly verify and test why removing it is safe.
+  [HIGH_RISK] SLOP-004 src/auth/tokens.py:28 -- Swallowed exception hides failures
+      `except Exception:` followed by `pass` silences runtime and security errors.
+      Evidence: except Exception:  pass
+      Fix:      Catch a narrow exception type, log or surface the failure, and fail closed.
+  [UNTESTED_CORE] SLOP-005 src/auth/tokens.py:21 -- Test-free behavioral risk hunks
+      4 behavioral hunk(s) across 4 file(s) score >= 35 risk with zero test delta in this diff.
+      Evidence: src/api/cors.py, src/auth/tokens.py, src/utils/csv_export.py, src/utils/formatting.py
+      Fix:      Add targeted unit tests asserting both happy-path and rejected/failure paths.
+  [SLOP] SLOP-001 src/utils/formatting.py:2 -- Unrelated churn exceeds threshold
+      37/59 code lines (63%) touch files with zero identifier or issue overlap against core changes (limit 40%).
+      Evidence: src/utils/formatting.py (18 lines), src/utils/helpers.py (4 lines), src/utils/csv_export.py (15 lines)
+      Fix:      Split unrelated refactors or helper churn into a separate pull request.
+  [SLOP] SLOP-002 src/auth/tokens.py:34 -- Hollow pass-through wrapper
+      Added function `resolve_user_role` contains a single delegating return statement with zero added logic.
+      Evidence: def resolve_user_role(payload: dict) -> str:  ->  return _lookup_role(payload)
+      Fix:      Delete the wrapper and call the inner function directly.
+  [SLOP] SLOP-002 src/utils/csv_export.py:14 -- Hollow pass-through wrapper
+      Added function `wrap_export` contains a single delegating return statement with zero added logic.
+      Evidence: def wrap_export(rows: list[dict], fields: list[str]) -> str:  ->  return export_rows(rows, fields)
+      Fix:      Delete the wrapper and call the inner function directly.
+  [SLOP] SLOP-003 src/auth/tokens.py:21 -- Narrator comment restates the next line
+      Comment `Check if token is None` mirrors 67% of the tokens in the line right beneath it.
+      Evidence: # Check if token is None  |  if payload is None:
+      Fix:      Delete narrator comments or explain why the line exists (invariant, bug workaround, constraint).
+  [SLOP] SLOP-003 src/auth/tokens.py:30 -- Narrator comment restates the next line
+      Comment `Return the payload` mirrors 100% of the tokens in the line right beneath it.
+      Evidence: # Return the payload  |  return payload
+      Fix:      Delete narrator comments or explain why the line exists (invariant, bug workaround, constraint).
+  [SLOP] SLOP-003 src/utils/formatting.py:10 -- Narrator comment restates the next line
+      Comment `Convert label to lowercase` mirrors 67% of the tokens in the line right beneath it.
+      Evidence: # Convert label to lowercase  |  lower = label.lower()
+      Fix:      Delete narrator comments or explain why the line exists (invariant, bug workaround, constraint).
+  [SLOP] SLOP-003 src/utils/formatting.py:16 -- Narrator comment restates the next line
+      Comment `Increment counter` mirrors 100% of the tokens in the line right beneath it.
+      Evidence: # Increment counter  |  counter += 1
+      Fix:      Delete narrator comments or explain why the line exists (invariant, bug workaround, constraint).
+  [SLOP] SLOP-006 src/utils/csv_export.py:1 -- Issue-to-diff drift
+      src/utils/csv_export.py changes 15 line(s) with zero keyword or symbol overlap with the stated issue.
+      Evidence: Issue keywords: access, after, allow, auth, behind, both, cases, causing
+      Fix:      Drop out-of-scope edits or update the issue description if this change is truly required.
+  [SLOP] SLOP-006 src/utils/formatting.py:2 -- Issue-to-diff drift
+      src/utils/formatting.py changes 18 line(s) with zero keyword or symbol overlap with the stated issue.
+      Evidence: Issue keywords: access, after, allow, auth, behind, both, cases, causing
+      Fix:      Drop out-of-scope edits or update the issue description if this change is truly required.
+  [SLOP] SLOP-006 src/utils/helpers.py:3 -- Issue-to-diff drift
+      src/utils/helpers.py changes 4 line(s) with zero keyword or symbol overlap with the stated issue.
+      Evidence: Issue keywords: access, after, allow, auth, behind, both, cases, causing
+      Fix:      Drop out-of-scope edits or update the issue description if this change is truly required.
+
+Comprehension Quiz (3 grounded questions):
+  Q1 [src/auth/tokens.py:21] In `src/auth/tokens.py` near line 21, what effect does the removed line below have on runtime behavior?
+      - if payload.get("exp", 0) < now:
+      A) Removes the check `if payload.get("exp", 0) < now:`, so that condition is no longer enforced before proceeding.
+      B) Adds a stricter rate-limit backoff for repeated requests.
+      C) Only changes log wording while keeping the same rejection status.
+      D) Moves the same check unchanged into an async background worker.
+      (digest: sha256:149e25e909b3...)
+  Q2 [src/auth/tokens.py:28] In `src/auth/tokens.py` near line 28, what happens if an error fires inside the guarded block?
+      + except Exception:
+      + pass
+      A) Retries the failing operation three times with exponential backoff.
+      B) Reraises the original exception after attaching a correlation ID.
+      C) Rejects the request immediately with HTTP 401 Unauthorized.
+      D) Catches broad exceptions via `except Exception:` and `pass`, hiding failures instead of raising.
+      (digest: sha256:de658ab7732a...)
+  Q3 [src/api/cors.py:8] In `src/api/cors.py` near line 8, what security or runtime effect does the added flag introduce?
+      + allow_origins=["*"],
+      A) Tightens input validation to reject untrusted callers earlier.
+      B) Relaxes a security boundary by introducing `allow_origins=["*"]` directly on that execution path.
+      C) Refactors string formatting without altering runtime behavior.
+      D) Enables stricter read-only caching for static assets.
+      (digest: sha256:93aba0236ea6...)
+
+INFO: Wrote comprehension quiz to quiz.json (3 questions).
+INFO: Wrote HTML dossier to dossier.html.
+
+Exit code: 1
+
+==============================================================================
+
+$ prgate --diff examples/drive-by-auth-pr/sloppy_agent.patch --generate-quiz quiz.json --verify-answers examples/drive-by-auth-pr/answers_passing.json --output COMPREHENSION_RECEIPT.json
+=== Rubber Stamp Comprehension Receipt (prgate v0.1.0) ===
+Status:  PASSED (3/3, required 3)
+Receipt: sha256:8159a7836919c41a56cb0df20327971a12870f8edba1978092b9bcda8bf7cc69
+Diff:    sha256:9c84cafd5db26709...
+  Q1 [PASS] submitted=A (src/auth/tokens.py:21)
+  Q2 [PASS] submitted=D (src/auth/tokens.py:28)
+  Q3 [PASS] submitted=B (src/api/cors.py:8)
+Reviewer answered every required question accurately. Safe to merge once CI is green.
+INFO: Wrote comprehension quiz to quiz.json (3 questions).
+INFO: Wrote comprehension receipt to COMPREHENSION_RECEIPT.json (status=PASSED).
+
+==============================================================================
+
+$ prgate --diff examples/drive-by-auth-pr/focused_fix.patch --issue-text examples/drive-by-auth-pr/issue.txt --fail-on slop
+=== Rubber Stamp (prgate v0.1.0) ===
+Source:  examples/drive-by-auth-pr/focused_fix.patch
+Verdict: PASSED  |  Highest severity: NONE
+Note:    Small, focused, and actually tested. Someone respected their reviewer today.
+
+Churn:   13 raw (+12/-1)  ->  3 behavioral core (23% signal, 10 non-core lines)
+Load:    24/100 cognitive load score
+Hunks:   BEHAVIORAL_CORE=1, TEST_DELTA=1
+Issue:   access, after, allow, auth, behind, both, cases, causing, checking, clock, covering, edge
+
+Behavioral Core Hunks (1):
+  [risk  69] src/auth/tokens.py:21 (+2/-1 core) -- security-sensitive module path; modifies expiry or signature check
+
+Forensics Flags (0): None. Clean pass.
+
+Exit code: 0

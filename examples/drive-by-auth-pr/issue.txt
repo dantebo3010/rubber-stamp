@@ -1,0 +1,3 @@
+Issue #412: Add 30-second clock-skew leeway to JWT expiry validation in src/auth/tokens.py.
+
+Some edge nodes run 10 to 20 seconds behind UTC, causing valid JWT tokens to fail expiry validation immediately after issue. Allow up to 30 seconds of clock-skew leeway when checking `payload["exp"]` in `verify_access_token`. Do not weaken rejection of genuinely expired tokens and add unit tests covering both cases.

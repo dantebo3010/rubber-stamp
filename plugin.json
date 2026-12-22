@@ -1,0 +1,18 @@
+{
+  "name": "rubber-stamp",
+  "displayName": "Rubber Stamp",
+  "version": "0.1.0",
+  "description": "Slices noisy PR diffs down to behavioral hunks, flags AI slop and weakened guards, and requires a SHA-256 comprehension receipt before merge.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "homepage": "https://github.com/himanshu5trpth/rubber-stamp",
+  "repository": "https://github.com/himanshu5trpth/rubber-stamp",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "/prgate Slice this git diff, collapse cosmetic noise, and show me the top behavioral risk hunks.",
+    "/prgate Audit examples/drive-by-auth-pr/sloppy_agent.patch against issue.txt and generate a 3-question comprehension quiz.",
+    "/prgate Grade my answers JSON and emit a SHA-256 COMPREHENSION_RECEIPT.json before we merge."
+  ]
+}
